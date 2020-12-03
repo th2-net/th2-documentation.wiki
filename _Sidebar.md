@@ -7,6 +7,7 @@
   - [th2 dependencies](https://github.com/th2-net/th2-documentation/wiki/th2-dependencies)
 ---
 - Tutorials
+  - [script: basic actions](https://github.com/th2-net/th2-documentation/wiki/Script:-basic-actions)
   - [check1: Chain Verification](https://github.com/th2-net/th2-documentation/wiki/Check-and-Chain-Verification)
   - [rpt-viewer: Supported Event Content](https://github.com/th2-net/th2-documentation/wiki/rpt-viewer:-supported-event-content)
 ---
