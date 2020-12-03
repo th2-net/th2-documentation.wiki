@@ -23,9 +23,49 @@ __th2 env = Base + Core + Building blocks + Custom + Cassandra *__<br>
    Though it is possible to use Cassandra single-node installation, generally it’s recommended to setup at least 3-nodes cluster. Requirements to each node are the same.
    
  | Apache Cassandra node | Memory (MB) | CPU (Сores) | Disk space (GB) |
- |-----|------|---------|-------------|  
+ |-----|------|---------|-------------|
  | Cassandra node_n | 4000 MB | 2 | 15 GB for “/ “ mount + 200 GB for “/var“ mount |
-   
+
+## Configuration options:
+
+### Single machine cluster for PoC or development
+| CPU (Сores) | Memory(MB) | Disk space (GB) |
+|-|-|-|
+| 6-8 CPU cores | 16 GB RAM | 300 GB |
+
+### Single machine cluster with moderate amount of workloads (less than 100 pods), without NFT testing
+| CPU (Сores) | Memory(MB) | Disk space (GB) |
+|-|-|-|
+| 8-12 CPU cores | 32 GB RAM | 80 GB |
+
+Additional disk space required:
+Loki log storage 150 GB
+
+Cassandra cluster, 3 nodes:
+| CPU (Сores) | Memory(MB) | Disk space (GB) |
+|-|-|-|
+| 4 CPU cores | 6 GB RAM | 500 GB |
+
+### Cluster with significant amount of workloads (more than 100 pods) with NFT testing
+
+Kubernetes master node:
+| CPU (Сores) | Memory(MB) | Disk space (GB) |
+|-|-|-|
+|2-4 CPU cores | 2-4 GB RAM |20 GB|
+
+Kubernetes 3 or more worker nodes:
+| CPU (Сores) | Memory(MB) | Disk space (GB) |
+|-|-|-|
+| 8-12 cpu cores | 32 GB RAM | 80 GB |
+
+Loki log storage:
+150 GB disk space
+
+Cassandra cluster, 3 nodes:
+| CPU (Сores) | Memory(MB) | Disk space (GB) |
+|-|-|-|
+| 4 CPU cores | 6 GB RAM | 1 TB |
+
 ## Software requirements:
 ### th2 node
 [Kubernetes - before you begin](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/#before-you-begin)
