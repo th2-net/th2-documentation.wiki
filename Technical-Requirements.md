@@ -27,7 +27,7 @@ __th2 env = Base + Core + Building blocks + Custom + Cassandra *__<br>
  | Cassandra node_n | 4000 MB | 2 | 15 GB for “/ “ mount + 200 GB for “/var“ mount |
    
 ## Software requirements:
-
+### th2 node
 [Kubernetes - before you begin](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/#before-you-begin)
 
 * __Docker CE__ 
@@ -43,7 +43,6 @@ installed with the following parameters in /etc/docker/daemon.json
 }
 ```
 * [__Overlay2 storage driver prerequisites__](https://docs.docker.com/storage/storagedriver/overlayfs-driver/#prerequisites)
-* __Docker registry__ with push permissions for storing containerized application images
 * __Kubernetes__
   Kubernetes cluster installed (single master node as development mode, master and 2+ workers as production mode) with the [flannel CNI plugin](https://coreos.com/flannel/docs/latest/kubernetes.html#the-flannel-cni-plugin) . [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
     
@@ -51,19 +50,28 @@ installed with the following parameters in /etc/docker/daemon.json
   ```
   kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
   ```
-  
-  If you want to be able to schedule Pods on the control-plane node, for example for a single-machine Kubernetes cluster for development, run:
-  ```
-  kubectl taint nodes --all node-role.kubernetes.io/master-
-  ```
-* __Git repositories__ for apps and infrastructure code
+
+### Operator Box
+* __git__
+* __kubectl__ (Kubernetes command-line tool)
 * __Helm 3+__ utility for th2 components deployment into kubernetes
-* __Cassandra 3.11.6__<br>
-    Cassandra in-cluster installed in kubernetes (developer mode)<br>
-    Cassandra cluster installed separately (production mode)<br>
-* __Chrome 75__ or newer    
+* __Chrome 75__ or newer 
+
+### Developer box
+* __git__
+* __IDE__
+* __Chrome 75__ or newer 
+
+### Apache Cassandra node
+* __Cassandra 3.11.6__
 * __Python__
 * __JAVA 11__	
+
+### Binary artifacts box
+* Nexus Repository OSS or similar
+
+### Source code repository box
+* Gitlab CE or similar
 
 ## Hardware requirements:
 ### Single-control plane cluster
@@ -85,4 +93,3 @@ installed with the following parameters in /etc/docker/daemon.json
 * Full network connectivity between all machines in the cluster (public or private network)
 * sudo privileges on all machines
 * SSH access from one device to all nodes in the system
-* `kubeadm` and `kubelet` installed on all machines. `kubectl` is optional.
