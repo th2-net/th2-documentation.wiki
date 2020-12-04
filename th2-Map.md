@@ -14,7 +14,7 @@ th2 toolkit is designed as a set of microservices that is build out of a number 
 * [`/th2-rpt-viewer`](https://github.com/th2-net/th2-rpt-viewer) - web based UI for th2 Reports, consists of events and messages provided by the `rpt-data-provider`.
 
 
-## Summary table:
+## SUMMARY TABLE:
 
  Name | Type | # per cluster | # per namespace |
 |-----|------|---------|-------------|
