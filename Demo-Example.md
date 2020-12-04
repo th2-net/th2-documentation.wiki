@@ -10,8 +10,8 @@ In this example we will show how to implement a few simple types of tests agains
 ![](https://github.com/th2-net/th2-documentation/blob/master/images/th2architecture/th2_HL_schema.png)
 
 ## PREREQUISITES
-1. Core Kubernetes components;
-2. Kubernetes namespace;
+1. Fully functional Kubernetes cluster;
+2. Deployed th2 components;
 3. Your git repository;
 4. Python environment 3.7+
 
@@ -55,13 +55,13 @@ Use case is based on the following th2 components :
 **th2 infra and core** - th2 core and infra components are required for all th2 custom implementations, more details can be found in the [th2 installation guide](https://github.com/th2-net/th2-sim/blob/master/README.md) 
 
 **th2 building blocks:**
-* th2-check1
-* th2-codec
-* th2-conn
+* [th2-check1](https://github.com/th2-net/th2-check1#overview)
+* [th2-codec](https://github.com/th2-net/th2-codec#how-it-works)
+* [th2-conn](https://github.com/th2-net/th2-conn#connect)
 
 **th2 custom:**
-* th2-act 
-* demo Python script 
+* [th2-act](https://github.com/th2-net/th2-act-template-j#overview)
+* [demo Python script](https://github.com/th2-net/th2-demo-script)
 
 Trader1 sends to the Demo Exchange system (simulated by the independant th2 module) two Buy Orders with different prices and quantities. After that, Trader2 will send an IOC Sell Order to the system with the price lower than both of the Trader1 Orders’ prices. In this demo scenario th2 verify the response received from the Demo Exchange and trade results. Scenario will be performed in several variations with different parameters.
 
@@ -81,13 +81,13 @@ Trader1 sends to the Demo Exchange system (simulated by the independant th2 modu
 Use case is based on the following th2 components :
 
 **th2 building blocks**
-* th2-read-log
-* th2-codec
-* th2-conn
-* th2-util
+* [th2-read-log](https://github.com/th2-net/th2-read-log#log-reader-user-manual-100)
+* [th2-codec](https://github.com/th2-net/th2-codec#how-it-works)
+* [th2-conn](https://github.com/th2-net/th2-conn#connect)
+* [th2-util](https://github.com/th2-net/th2-util#how-it-works)
 
 **th2 custom** 
-* th2-check2-recon
+* [th2-check2-recon](https://github.com/th2-net/th2-check2-recon-template#th2-check2-recon)
 
 In our demo example we configured recon with two rules: `rule_1` and `rule_2`.
 
@@ -102,10 +102,12 @@ Use case is based on the following th2 components :
 
 **th2 building blocks**
 
-* th2-codec
-* th2-conn
-* th2 custom 
-* th2-sim
+* [th2-codec](https://github.com/th2-net/th2-codec#how-it-works)
+* [th2-conn](https://github.com/th2-net/th2-conn#connect)
+
+**th2 custom**
+
+* [th2-sim](https://github.com/th2-net/th2-sim-template#overview)
 
 Simulator is the service for simulating different logic. All logic contains in a Rules. You can turn on/off rules for different connections or some rules for one connection.
 Simulator is a flexible instrument, which allows to simulate different systems. 
