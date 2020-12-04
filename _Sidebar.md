@@ -4,7 +4,7 @@
 - [Technical Requirements](https://github.com/th2-net/th2-documentation/wiki/Technical-Requirements)
 ---
 - Architecture
-  - [th2 dependencies](https://github.com/th2-net/th2-documentation/wiki/th2-dependencies)
+  - [th2 MAP](https://github.com/th2-net/th2-documentation/wiki/th2-MAP)
 ---
 - Tutorials
   - [script: basic actions](https://github.com/th2-net/th2-documentation/wiki/Script:-basic-actions)
