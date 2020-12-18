@@ -16,7 +16,7 @@ More information regarding the use cases covered in the demo example, it's confi
 
 
 ## INSTALL REQUIRED SOFTWARE
-th2 is a Kubernetes-driven microservices solution. So, to start with th2 you would need the fully functional Kubernetes cluster installed on your test-box/test-boxes, please also check if your **test-box** and **operator-box** meets th2 software [th2 requirements](https://github.com/th2-net/th2-documentation/wiki/Technical-Requirements#software-requirements)
+th2 is a Kubernetes-driven microservices solution. So, to start with th2 you would need the fully functional Kubernetes cluster installed on your test-box/test-boxes, please also check if your **test-box** and **operator-box** meet th2 software [requirements](https://github.com/th2-net/th2-documentation/wiki/Technical-Requirements#software-requirements)
 
 Minimal hardware th2 requirements for demo example:
 * 6 CPU cores
