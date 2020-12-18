@@ -97,7 +97,7 @@
   ```
 * `sudo yum install cassandra -y`
  
-* Your `/etc/cassandra/cassandra.yaml` should also contain the following settings:
+* Your `/etc/cassandra/conf/cassandra.yaml` should also contain the following settings:
   ``` 
   authenticator: PasswordAuthenticator
   authorizer: org.apache.cassandra.auth.CassandraAuthorizer
@@ -124,4 +124,16 @@
   start_rpc: false
   ```
 * `sudo service cassandra start`
+* check cluster status:
+  ```
+  nodetool status
+  ```
+  ```
+  Datacenter: dc1
+  ===============
+  Status=Up/Down
+  |/ State=Normal/Leaving/Joining/Moving
+  --  Address      Load       Tokens       Owns (effective)  Host ID                               Rack
+  UN  10.50.30.51  253.3 KiB  256          100.0%            51ec0170-17e2-4a54-91f5-9a578d12e54e  rack1
+  ```
 * `sudo chkconfig cassandra on`
