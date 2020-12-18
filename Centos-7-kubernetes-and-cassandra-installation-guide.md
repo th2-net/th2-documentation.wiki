@@ -81,7 +81,7 @@
   ```
 * `kubectl apply -f th2-adm_clusterRoleBinding.yaml`
 ## Cassandra standalone installation
-* `yum install java-1.8.0-openjdk`
+* `sudo yum install java-1.8.0-openjdk`
 
 * python 2.7.5 or higher is also required (checking python version: `python -V`)
 
@@ -95,7 +95,7 @@
   gpgkey=https://downloads.apache.org/cassandra/KEYS
   EOF
   ```
-* `yum install cassandra`
+* `sudo yum install cassandra -y`
  
 * Your `/etc/cassandra/cassandra.yaml` should also contain the following settings:
   ``` 
@@ -123,5 +123,5 @@
   start_native_transport: true
   start_rpc: false
   ```
-* `service cassandra start`
-* `chkconfig cassandra on`
+* `sudo service cassandra start`
+* `sudo chkconfig cassandra on`
