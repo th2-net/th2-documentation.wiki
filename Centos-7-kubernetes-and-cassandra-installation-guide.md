@@ -1,3 +1,4 @@
+## Kubernetes installation
 * `yum-utils` must be installed
 
 * ```
@@ -79,3 +80,48 @@
   EOF
   ```
 * `kubectl apply -f th2-adm_clusterRoleBinding.yaml`
+## Cassandra standalone installation
+* `yum install java-1.8.0-openjdk`
+
+* python 2.7.5 or higher is also required (checking python version: `python -V`)
+
+* ```
+  cat <<EOF | sudo tee /etc/yum.repos.d/cassandra.repo
+  [cassandra]
+  name=Apache Cassandra
+  baseurl=https://downloads.apache.org/cassandra/redhat/311x/
+  gpgcheck=1
+  repo_gpgcheck=1
+  gpgkey=https://downloads.apache.org/cassandra/KEYS
+  EOF
+  ```
+* `yum install cassandra`
+ 
+* Your `/etc/cassandra/cassandra.yaml` should also contain the following settings:
+  ``` 
+  authenticator: PasswordAuthenticator
+  authorizer: org.apache.cassandra.auth.CassandraAuthorizer
+  auto_bootstrap: true
+  cluster_name: test-Universum
+  commitlog_directory: "/var/lib/cassandra/commitlog"
+  commitlog_sync: periodic
+  commitlog_sync_period_in_ms: 10000
+  data_file_directories:
+  - "/var/lib/cassandra/data"
+  endpoint_snitch: GossipingPropertyFileSnitch
+  hints_directory: "/var/lib/cassandra/hints"
+  listen_interface: <YOUR NETWORK INTERFACE for example eth0>
+  num_tokens: 256
+  partitioner: org.apache.cassandra.dht.Murmur3Partitioner
+  saved_caches_directory: "/var/lib/cassandra/saved_caches"
+  read_request_timeout_in_ms: 30000
+  range_request_timeout_in_ms: 20000
+  seed_provider:
+  - class_name: org.apache.cassandra.locator.SimpleSeedProvider
+    parameters:
+    - seeds: <IP ADDRESS OF THIS NODE>
+  start_native_transport: true
+  start_rpc: false
+  ```
+* `service cassandra start`
+* `chkconfig cassandra on`
