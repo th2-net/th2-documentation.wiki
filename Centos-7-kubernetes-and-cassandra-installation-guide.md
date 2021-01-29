@@ -137,3 +137,19 @@
   UN  10.50.30.51  253.3 KiB  256          100.0%            51ec0170-17e2-4a54-91f5-9a578d12e54e  rack1
   ```
 * `sudo chkconfig cassandra on`
+
+Change cassandra superuser password:
+```
+ALTER USER cassandra WITH PASSWORD '<password>';
+```
+
+Create user for th2:
+```
+CREATE USER th2 WITH PASSWORD '<password>' NOSUPERUSER;
+GRANT CREATE PERMISSION ON ALL KEYSPACES TO th2;
+```
+
+Check users:
+```
+SELECT * FROM system_auth.roles;
+```
