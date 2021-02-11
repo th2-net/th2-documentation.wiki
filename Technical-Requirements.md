@@ -70,7 +70,7 @@ Cassandra cluster, 3 nodes:
 ### th2 node
 [Kubernetes - before you begin](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/#before-you-begin)
 
-* __Docker CE__ 
+* __Docker CE__  (version 19+)
 installed with the following parameters in /etc/docker/daemon.json
 ```
 {
@@ -83,7 +83,7 @@ installed with the following parameters in /etc/docker/daemon.json
 }
 ```
 * [__Overlay2 storage driver prerequisites__](https://docs.docker.com/storage/storagedriver/overlayfs-driver/#prerequisites)
-* __Kubernetes__
+* __Kubernetes__ (version 18)
   Kubernetes cluster installed (single master node as development mode, master and 2+ workers as production mode) with the [flannel CNI plugin](https://coreos.com/flannel/docs/latest/kubernetes.html#the-flannel-cni-plugin) . [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
     
   Flannel CNI installation:
@@ -104,7 +104,7 @@ installed with the following parameters in /etc/docker/daemon.json
 
 ### Apache Cassandra node
 * __Cassandra 3.11.6__
-* __Python__
+* __Python 3.7+__
 * __JAVA 11__	
 
 ### Binary artifacts box
