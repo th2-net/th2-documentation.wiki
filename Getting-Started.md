@@ -40,7 +40,7 @@ You would need the following:
 
 Get [th2-infra-schema](https://github.com/th2-net/th2-infra-demo-configuration) for custom components and copy or fork to your GIT repository.
 
-## SET UP YOUR CLUSTER AND INSTULL th2
+## SET UP YOUR CLUSTER AND INSTALL th2
 Details regarding specific cluster setup, required for th2 installation process are available in th2-infra [README.md](https://github.com/th2-net/th2-infra) file.
 
 ## CREATE YOUR FIRST th2 CUSTOM ENVIRONMENT
