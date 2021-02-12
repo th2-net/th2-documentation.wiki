@@ -61,7 +61,7 @@ We should provide to CommonFactory path to following configurations:
 ```
 
 * **rabbit.json** with RabbitMQ credentials.
-**Data source:** Kubernetes Dashboard → Config Maps → rabbit-mq-app-config and RabbitMQ.
+**Data source:** Kubernetes Dashboard → Config Maps → rabbit-mq-app-config and RabbitMQ credential configured in secrets(on step: https://github.com/th2-net/th2-infra#create-secret-with-th2-credentials).
 **Example:**
 ```yaml
 {
