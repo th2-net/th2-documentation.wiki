@@ -1,5 +1,5 @@
 Сomponents calculations:  
-__th2 env = Base + Core + Building blocks + Custom + Cassandra *__<br>
+__th2 env = Infra + Core + Building blocks + Custom + Cassandra *__<br>
 
 | Base & Core Components | Memory (MB) | CPU (millicores) | Comment |
 |-----|------|---------|-------------|
