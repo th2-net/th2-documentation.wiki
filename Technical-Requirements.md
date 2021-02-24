@@ -105,7 +105,7 @@ installed with the following parameters in /etc/docker/daemon.json
 ### Apache Cassandra node
 * __Cassandra 3.11.6__
 * __Python 3.7+__
-* __JAVA 11__	
+* __JAVA 8__	
 
 ### Binary artifacts box
 * Nexus Repository OSS or similar
