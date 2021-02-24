@@ -1,13 +1,19 @@
-Сomponents calculations:  
-__th2 env = Infra + Core + Building blocks + Custom + Cassandra *__<br>
+Please follow the guidlines below when choosing hardware for your th2 solution:
+* The rigth balance of CPUs, memory, disks, number of nodes depends on your particular use case, the number of services you are planing to deploy and the expected data load.
+* Approximate configuartion options for a few use cases are available in the [Configuration Options](https://github.com/th2-net/th2-documentation/wiki/Technical-Requirements/_edit#configuration-options) section. The suggested hardware are the minimum required. You may need to increase CPU capacity, memory, and disk space beyond the recommended minimums.
+* General recomendations for [Hardware](https://github.com/th2-net/th2-documentation/wiki/Technical-Requirements/_edit#hardware-requirements) and [Software](https://github.com/th2-net/th2-documentation/wiki/Technical-Requirements/_edit#software-requirements) are available in the particular sections.
+* The recommended working disk capacity, CPU and memory required for th2 installation can be calculated via the following formula (please find the reference table below) :
 
-| Base & Core Components | Memory (MB) | CPU (millicores) | Comment |
+  __**th2 env = Infra + Core + Monitoring + Building blocks + Custom + [Data Storage(Cassandra)](https://github.com/th2-net/th2-documentation/wiki/Technical-Requirements/_edit#apache-cassandra-cluster-hardware-requirements)**__ , where:
+
+
+| Infra & Core Components | Memory (MB) | CPU (millicores) | Comment |
 |-----|------|---------|-------------|
-| th2 infra | 1000 MB | 800 m | helm, infra-mgr, infra-editor, infra-operator |
-| th2 core | 2500 MB | 2000 m | mstore, estore, rpt-provider, rpt-viewer |
-| Rabbitmq replica 1 | 2000 MB | 1000 m | need to test |
-| Monitoring | 1500 MB | 2000 m | |
-| Other supporting components | 500 MB | 250 m | e.g. in-cluster CD system, ingress and etc |
+| th2 infra | 1000 MB | 800 m | Required for all solutions: helm, infra-mgr, infra-editor, infra-operator |
+| th2 core | 2500 MB | 2000 m | Required for all solutions: mstore, estore, rpt-provider, rpt-viewer |
+| th2 monitoring | 1500 MB | 2000 m | Recommended. Plus Loki log storage: 150 GB disk space|
+| Rabbitmq replica 1 in th2 infra | 2000 MB | 1000 m |Required for all solutions  |
+| Other supporting components in th2 infra | 500 MB | 250 m | Depends on the deployment configuration. E.g. in-cluster CD system, ingress and etc |
 
 | Custom & Building blocks components | Memory (MB) | CPU (millicores) | Comment |
 |-----|------|---------|-------------|
@@ -19,6 +25,7 @@ __th2 env = Infra + Core + Building blocks + Custom + Cassandra *__<br>
 | th2 check2 | 800 MB * n  | 200 m * n |  |
 | th2 hand | 300 MB * n | 400 m * n |  |
 
+
 ## Apache Cassandra cluster hardware requirements
    Though it is possible to use Cassandra single-node installation, generally it’s recommended to setup at least 3-nodes cluster. Requirements to each node are the same.
    
@@ -26,14 +33,17 @@ __th2 env = Infra + Core + Building blocks + Custom + Cassandra *__<br>
  |-----|------|---------|-------------|
  | Cassandra node_n | 4000 MB | 2 | 15 GB for “/ “ mount + 200 GB for “/var“ mount |
 
+
+***
+
 ## Configuration options:
 
-### Single machine cluster for PoC or development
+### Use case #1. Single machine cluster for PoC or development
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
 | 6-8 CPU cores | 16 GB RAM | 300 GB |
 
-### Single machine cluster with moderate amount of workloads (less than 100 pods), without NFT testing
+### Use case #2. Single machine cluster with moderate amount of workloads (less than 100 pods), without NFT testing
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
 | 8-12 CPU cores | 32 GB RAM | 80 GB |
@@ -41,19 +51,19 @@ __th2 env = Infra + Core + Building blocks + Custom + Cassandra *__<br>
 Additional disk space required:
 Loki log storage 150 GB
 
-Cassandra cluster, 3 nodes:
+Cassandra cluster, 3 nodes, each:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
 | 4 CPU cores | 6 GB RAM | 500 GB |
 
-### Cluster with significant amount of workloads (more than 100 pods) with NFT testing
+### Use case #3. Cluster with significant amount of workloads (more than 100 pods) with NFT testing
 
 Kubernetes master node:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
 |2-4 CPU cores | 2-4 GB RAM |20 GB|
 
-Kubernetes 3 or more worker nodes:
+Kubernetes 3 or more worker nodes, each:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
 | 8-12 cpu cores | 32 GB RAM | 80 GB |
@@ -61,10 +71,12 @@ Kubernetes 3 or more worker nodes:
 Loki log storage:
 150 GB disk space
 
-Cassandra cluster, 3 nodes:
+Cassandra cluster, 3 nodes, each:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
 | 4 CPU cores | 6 GB RAM | 1 TB |
+
+***
 
 ## Software requirements:
 ### th2 node
@@ -104,7 +116,7 @@ installed with the following parameters in /etc/docker/daemon.json
 
 ### Apache Cassandra node
 * __Cassandra 3.11.6__
-* __Python 3.7+__
+* __Python 3.7+ (for cqlsh)__
 * __JAVA 8__	
 
 ### Binary artifacts box
@@ -112,6 +124,8 @@ installed with the following parameters in /etc/docker/daemon.json
 
 ### Source code repository box
 * Gitlab CE or similar
+
+***
 
 ## Hardware requirements:
 * Machines that meet kubeadm’s minimum requirements for the workers
