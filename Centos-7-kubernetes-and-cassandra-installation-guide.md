@@ -22,9 +22,9 @@
       sed -i 's/^SELINUX=enforcing$/SELINUX=disabled/' /etc/selinux/config
       ```
 * `yum check-update -y`
-* `yum install -y docker-ce`
+* `yum install -y docker-ce-19.03.15-3.el7`
 * `systemctl enable --now docker`
-* `sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes`
+* `sudo yum install -y kubelet-1.19.8 kubeadm-1.19.8 kubectl-1.19.8 --disableexcludes=kubernetes`
 * `systemctl enable --now kubelet`
 * `swapoff <my_swap_device_or_file> (also swap should be disabled in /etc/fstab )`
 * ```
