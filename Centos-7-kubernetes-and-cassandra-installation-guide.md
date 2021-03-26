@@ -60,7 +60,7 @@
 * `mkdir <exactpro_user_home_dir>/.certs`
 * `mv th2-adm.crt th2-adm.key <exactpro_user_home_dir>/.certs/`
 * `chown $(id <exactpro_user> -u):$(id <exactpro_user> -g) <exactpro_user_home_dir>/.certs/*`
-* `kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/2140ac876ef134e0ed5af15c65e414cf26827915/Documentation/kube-flannel.yml`
+* `kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml`
 * `kubectl taint node mymasternode node-role.kubernetes.io/master:NoSchedule-`
 * ```
   cat <<EOF | sudo tee th2-adm_clusterRoleBinding.yaml
