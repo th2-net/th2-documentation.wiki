@@ -10,6 +10,7 @@
   - [script: basic actions](https://github.com/th2-net/th2-documentation/wiki/Script:-basic-actions)
   - [check1: Chain Verification](https://github.com/th2-net/th2-documentation/wiki/Check-and-Chain-Verification)
   - [rpt-viewer: Supported Event Content](https://github.com/th2-net/th2-documentation/wiki/rpt-viewer:-supported-event-content)
+  - [infra: Theory of Pins and Links](https://github.com/th2-net/th2-documentation/wiki/infra:-Theory-of-Pins-and-Links)
 ---
 - FAQ
   - [Centos 7 kubernetes and cassandra installation](https://github.com/th2-net/th2-documentation/wiki/Centos-7-kubernetes-and-cassandra-installation-guide)
