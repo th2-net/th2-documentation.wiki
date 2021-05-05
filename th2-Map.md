@@ -13,6 +13,16 @@ th2 toolkit is designed as a set of microservices that is build out of a number 
 * [`/th2-rpt-data-provider`](https://github.com/th2-net/th2-rpt-data-provider) - th2 box interacts with the data lake to retrieve events and messages by user requests.
 * [`/th2-rpt-viewer`](https://github.com/th2-net/th2-rpt-viewer) - web based UI for th2 Reports, consists of events and messages provided by the `rpt-data-provider`.
 
+## th2 BUILDING BLOCKS:
+* [`/th2-conn`](https://github.com/th2-net/th2-conn) 
+* [`/th2-codec`](https://github.com/th2-net/th2-codec-generic) 
+
+## th2 CUSTOM COMPONENTS:
+* [`/th2-act-template-j`](https://github.com/th2-net/th2-act-template-j) - active component with a set of functions implemented for the particular business logic. th2-act interacts with the other components through th2-codec, and sends messages to e.g. th2-conn or th2-hand. 
+* [`/th2-sim`](https://github.com/th2-net/th2-sim)
+* [`/th2-check2-recon`](https://github.com/th2-net/th2-check2-recon-template)
+* [`/th2-read`](https://github.com/th2-net/th2-read-file-common-core)
+* [`/th2-hand`](https://github.com/th2-net/th2-hand)
 
 ## SUMMARY TABLE:
 
