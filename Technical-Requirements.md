@@ -38,6 +38,8 @@ Please follow the guidlines below when choosing hardware for your th2 solution:
 
 ## Configuration options:
 
+**Note:** You may want to mount /var filesystem to disk partition or LVM of required size during node creation. This approach is very convenient because considerable amount of disk space which demanded by Cassandra, docker or other container runtime is allocated inside /var filesystem by default.
+
 ### Use case #1. Single machine cluster for PoC or development
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
