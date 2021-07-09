@@ -40,7 +40,33 @@
   EOF
   ```
 * `systemctl restart docker`
-* `systemctl disable firewalld && systemctl stop firewalld`
+* disable firewall
+`systemctl disable firewalld && systemctl stop firewalld`
+* or add rules:
+```
+# Master
+firewall-cmd --permanent --add-port=6443/tcp # Kubernetes API server
+firewall-cmd --permanent --add-port=2379-2380/tcp # etcd server client API
+firewall-cmd --permanent --add-port=10250/tcp # Kubelet API
+firewall-cmd --permanent --add-port=10251/tcp # kube-scheduler
+firewall-cmd --permanent --add-port=10252/tcp # kube-controller-manager
+firewall-cmd --permanent --add-port=8285/udp # Flannel
+firewall-cmd --permanent --add-port=8472/udp # Flannel
+firewall-cmd --add-masquerade --permanent
+firewall-cmd --permanent --add-port=30000-32767/tcp # if NodePort on master is required
+firewall-cmd --reload
+systemctl restart firewalld
+
+# Worker
+firewall-cmd --permanent --add-port=10250/tcp
+firewall-cmd --permanent --add-port=8285/udp # Flannel
+firewall-cmd --permanent --add-port=8472/udp # Flannel
+firewall-cmd --permanent --add-port=30000-32767/tcp # NodePort range
+firewall-cmd --add-masquerade --permanent
+firewall-cmd --reload
+systemctl restart firewalld
+```
+
 * [Letting iptables see bridged traffic](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/#letting-iptables-see-bridged-traffic)
     ```
     cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
