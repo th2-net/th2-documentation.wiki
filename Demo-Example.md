@@ -3,7 +3,7 @@ In this example we will show how to implement a few simple types of tests agains
 
 **The example will contain:**
 
-* [Simple Test algorithm illustrating sending orders and verifying responses](https://github.com/th2-net/th2-documentation/wiki/_new#use-case-1-lineal-test-automation)
+* [Simple Test algorithm illustrating sending orders and verifying responses](https://github.com/th2-net/th2-documentation/wiki/_new#use-case-1-linear-test-automation)
 * [Autonomous real-time reconciliation algorithm comparing multiple data streams during tests](https://github.com/th2-net/th2-documentation/wiki/_new#use-case-2-rule-based-checking)
 * [Simplified emulation of the trading system](https://github.com/th2-net/th2-documentation/wiki/_new#use-case-3-simulation-of-multiple-endpoints)
 
@@ -49,7 +49,7 @@ When checking, the script sends a grpc request to `check1` with instructions on 
 
 Also component `recon` performs the passive verification during all the env work.
 
-## USE CASE #1: Lineal test automation
+## USE CASE #1: Linear test automation
 Use case is based on the following th2 components :
 
 **th2 infra and core** - th2 core and infra components are required for all th2 custom implementations, more details can be found in the [th2 installation guide](https://github.com/th2-net/th2-sim/blob/master/README.md) 
