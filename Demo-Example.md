@@ -3,7 +3,7 @@ In this example we will show how to implement a few simple types of tests agains
 
 **The example will contain:**
 
-* [Simple Test algorithm illustrating sending orders and verifying responses](https://github.com/th2-net/th2-documentation/wiki/_new#use-case-1-lineal-test-automation)
+* [Simple Test algorithm illustrating sending orders and verifying responses](https://github.com/th2-net/th2-documentation/wiki/Demo-Example#use-case-1-linear-test-automation)
 * [Autonomous real-time reconciliation algorithm comparing multiple data streams during tests](https://github.com/th2-net/th2-documentation/wiki/_new#use-case-2-rule-based-checking)
 * [Simplified emulation of the trading system](https://github.com/th2-net/th2-documentation/wiki/_new#use-case-3-simulation-of-multiple-endpoints)
 
