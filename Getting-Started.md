@@ -8,17 +8,17 @@ More information regarding the use cases covered in the demo example, it's confi
 ## GETTING STARTED WITH th2
 **Follow these steps to get started with th2:**
 
-**step #1**: [Install required software to the **test-box** and **operator-box**](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#install-required-software);
+**step #1**: [Install required software to the **test-box** and **operator-box**](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#step-1-install-required-software);
 
-**step #2**: [Download th2 to your Git repository](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#download-th2-to-your-git-repository);
+**step #2**: [Download th2 to your Git repository](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#step-2-download-th2-to-your-git-repository);
 
-**step #3**: [Download th2 **Demo Example** configuration to your Git repository](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#download-th2-demo-example-to-your-git-repository);
+**step #3**: [Download th2 **Demo Example** configuration to your Git repository](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#step-3-download-th2-demo-example-to-your-git-repository);
 
-**step #4**: [Set up your cluster and Install th2](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#set-up-your-cluster-and-install-th2);
+**step #4**: [Set up your cluster and Install th2](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#step-4-set-up-your-cluster-and-install-th2);
 
-**step #5**: [Create your first th2 custom environment in a dedicated namespace](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#create-your-first-th2-custom-environment);
+**step #5**: [Create your first th2 custom environment in a dedicated namespace](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#step-5-create-your-first-th2-custom-environment);
 
-**step #6**: [Get and Run **th2-script-demo**](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#create-your-first-th2-custom-environment)
+**step #6**: [Get and Run **th2-script-demo**](https://github.com/th2-net/th2-documentation/wiki/Getting-Started#step-6-get-and-run-demo-script)
 
 
 ## step #1: INSTALL REQUIRED SOFTWARE
@@ -52,7 +52,7 @@ Details regarding specific cluster setup, required for th2 installation process 
 ## step #5: CREATE YOUR FIRST th2 CUSTOM ENVIRONMENT
 In th2, environment is called `infractructure schema` or just `schema`, it's created by the dedicated [infra-mgr](https://github.com/th2-net/th2-infra-mgr) component that watches for changes in the repositories and rolling out schemas from git repository to kubernetes. Please refer to [infra-schema-demo](https://github.com/th2-net/th2-infra-schema-demo#configuring-schema) instruction to create your first th2 environment. 
 
-In demo example all required links between th2 boxes are configured, available in the [infra-schema-demo](https://github.com/th2-net/th2-infra-schema-demo) repository and can be used as an example for your new components. Additional information on th2-infra configuration can be also found on the [Theory of Pins and Links](https://github.com/th2-net/th2-documentation/wiki/infra:-Theory-of-Pins-and-Links) wiki page.  
+In demo example all required links between th2 boxes are configured, available in the [infra-schema-demo](https://github.com/th2-net/th2-infra-schema-demo) repository and can be used as an example for your new components. Additional information on th2-infra configuration can be also found on the [infra: Theory of Pins and Links](https://github.com/th2-net/th2-documentation/wiki/infra:-Theory-of-Pins-and-Links) wiki page.  
 
 
 ## step #6: GET AND RUN DEMO SCRIPT
@@ -62,7 +62,7 @@ Copy [th2-script-demo](https://github.com/th2-net/th2-demo-script) example to yo
 1. Copy to your repository content from the [link](https://github.com/th2-net/th2-demo-script)
 2. Get python environment 3.7+ (e.g. conda).
 > Recommended: get IDE to work with python (e.g. pycharm, spyder). You can also start this script from the command line, but IDE will make this process more convenient.
-3. Import the libraries described in **requirements.txt**
+3. Import the libraries described in [requirements.txt](https://github.com/th2-net/th2-demo-script/blob/master/requirements.txt)
 > requirements.txt contain standart packages to work with grpc (e.g. google-api-core) and custom packages to work with th2 boxes. Please note that grpc client (script) and grpc server (th2 box) should use the same package. You can find more information about `requirements.txt` and package installation here: https://pip.pypa.io/en/stable/user_guide/#requirements-files
 4. Set up configs from directory configs (`mq.json`, `rabbit.json`, `grpc.json`) according to your components. 
 * Fill `grpc.json` in folder config with host and external port of your act and check1 pods. You can found it in Kubernetes Dashboard in Services tab or execute in kubectl - kubectl get services
