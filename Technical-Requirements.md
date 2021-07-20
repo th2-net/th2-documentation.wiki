@@ -112,14 +112,18 @@ installed with the following parameters in /etc/docker/daemon.json
 * __Chrome 75__ or newer 
 
 ### Developer box
-* __git__
-* __IDE__
-* __Chrome 75__ or newer 
+* __Access to Maven/PyPI repositories (public and private)__
+* __git 2+__
+* __IDE (IntelliJ IDEA CE)__
+* __OpenJDK 11__
+* __Gradle distribution (installed or available by http url for Gradle Wrapper)__
+* __Python 3.8+__
+* __Chrome 75 or newer__
 
 ### Apache Cassandra node
 * __Cassandra 3.11.6__
 * __Python 3.7+ (for cqlsh)__
-* __JAVA 8__	
+* __JAVA 8__
 
 ### Binary artifacts box
 * Nexus Repository OSS or similar
