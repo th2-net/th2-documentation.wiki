@@ -2,7 +2,7 @@
 1. [kubectl](https://kubernetes.io/docs/tasks/tools/) installed.
 1. [Common](https://github.com/th2-net/th2-common-j) version 3.9.1 and above.
 ***
-⚠️ Please note that if external box has a pin with subscribe attribute and there is a box in kubernetes that publish on your pin (e.g. act has from_codec pin related to the queue in rabbitMQ and receives messages from codec), then, if you close your external application, the messages will be accumulated in the queue that can overfull the cluster memory. To prevent that please configure the queue limit on your external box pins. 
+⚠️ Please note that if external box has a pin with subscribe attribute and there is a box in kubernetes that publish on your pin (e.g. act has from_codec pin related to the queue in rabbitMQ and receives messages from codec), then, if you close your external application, **the messages will be accumulated in the queue that can overfull the cluster memory.** To prevent that please configure the queue limit on your external box pins. ⚠️ 
 
 Example:
 
@@ -16,7 +16,7 @@ Example:
     - parsed
   settings:
     storageOnDemand: false
-    queueLength: 1000
+    queueLength: 1000 
 ```
 ***
 1. **Get your [service account](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/) token** (you can find details in “How to create service account” on [this](TODO) page).
