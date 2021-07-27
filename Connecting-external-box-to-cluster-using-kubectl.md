@@ -19,8 +19,14 @@ Example:
     queueLength: 1000 
 ```
 ***
+_If you already have a kubectl configured and you do not need a service account, you can go directly to step 3_
 1. **Get your [service account](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/) token** (you can find details in “How to create service account” on [this](TODO) page).
 2. **Configure kubernetes context using kubectl** (you can find detailed information in [kubernetes documentation](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/))
+    ```
+    kubectl config set-credentials <service-account-name> --token=<token>
+    kubectl config set-cluster <cluster-name> --server=https://5.6.7.8 --insecure-skip-tls-verify
+    kubectl config set-context <context-name> --cluster=<cluster-name> --namespace=<namespace> --user=<service-account-name>
+    ```
  
     Or change config file manually:
    ```
