@@ -82,6 +82,17 @@ The th2-script is a code, which contains a set of requests to the th2 components
 
 The script is also a kind of external box, but at the moment python CommonFactory requires manual configuration. Follow [the instructions](https://github.com/th2-net/th2-demo-script/blob/ver-1.5.4-main_scenario/README.md#how-to-start) and run the script.
 
+### Script demo scenario:
+
+The script contain 6 cases with same [scenario](https://github.com/th2-net/th2-demo-script#scenario).
+
+The first 3 cases are successful. In the fourth case, during a trade (an event that occurs after the fifth step of the [scenario](https://github.com/th2-net/th2-demo-script#scenario)), an extra execution report is generated. In the fifth case, a execution report with incorrect values is generated during a trade. And in the sixth case, the script is interrupted because there is no instrument in the "system" and we get a BusinessMessageReject.
+
+The demo script represents linear test automation example.
+
+What happens after running the script:
+
+
 After running, the **script** sends a request to send a message to the **act-fix**. The **act-fix** redirects this message to the **codec-fix** encoder, from where, after encoding, it is sent to the conn(**demo-conn1** or **demo-conn2**), saved to the base in raw format and sent using the fix protocol. The fix server(**fix-demo-server1** or **fix-demo-server2** respectively) (the part representing the remote system) receives the message and redirects it to the **codec-sim-fix** decoder. The **codec-sim-fix** decodes the message and sends it to the **sim-demo** (you have it launched locally). The **sim-demo** generates responses to this message and also saves the information to files. The responses from the **sim-demo** are sent to the **codec-sim-fix** for encoding, and then to the fix servers(**fix-demo-server1** and **dc-demo-server1** or **fix-demo-server2** and **dc-demo-server2** respectively) for sending. Conns(**demo-conn1** and **demo-dc1** or **demo-conn2** and **demo-dc2** respectively) accept responses, save them to the database and send them to the **codec-fix** for decoding. Decoded messages from the **codec-fix** go to the **act-fix** to return to the **script** - in case we need to reuse the field, they enter the **check1** to check the message on demand, and go to the **recon** for passive verification and reconciliation. 
 
 Having received information from the **act-fix** that the message was sent, the **script*** sends a request to the **check1**. The request contains a mask for checking a message or messages, indicating the key and non-key fields, indicating the fragment of the message flow where the required message should be located, as well as the expected order and the absence of unnecessary messages(more about [CheckSequenceRule](https://github.com/th2-net/th2-documentation/wiki/Script:-basic-actions#5-check1-and-several-ways-to-verify-messages)). **check1** checks asynchronously, so the **script** switches back to sending messages according to the [scenario].
