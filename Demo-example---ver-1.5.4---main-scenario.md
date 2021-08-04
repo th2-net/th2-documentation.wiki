@@ -99,7 +99,9 @@ After running, the **script** sends events to **estore** to to structure the dat
 Having received information from the **act-fix** that the message was sent, the **script*** sends a request to the **check1**. The request contains a mask for checking a message or messages, indicating the key and non-key fields, indicating the fragment of the message flow where the required message should be located, as well as the expected order and the absence of unnecessary messages(more about [CheckSequenceRule](https://github.com/th2-net/th2-documentation/wiki/Script:-basic-actions#5-check1-and-several-ways-to-verify-messages)). **check1** checks asynchronously, so the **script** switches back to sending messages according to the [scenario].
 
 ### Recon demo scenario:
-The check2-recon is a component for passive verification and reconciliation.
+The **check2-recon** is a component for passive verification and reconciliation. For example, if we receive the same data for different protocols, we may not describe each message for each protocol in the **script**. We can check only one protocol in the script, and check all the rest with the help of the Recon rules. Recon also works constantly and will perform checks regardless of whether the script is running.
+
+![](https://github.com/th2-net/th2-documentation/blob/master/images/demo-ver154-main/recon_flow.gif)
 
 The demo scenario for the recon consists of five rules:
 1) **Match_ExecutionReports_with_dropcopy** - according to the scenario, we have 2 firms, each firm has one regular fix connection, and one drop-copy connection. In this rule, we check that the same messages are received on both connections(demo-conn1/demo-dc1; demo-conn2/demo-dc2).
@@ -110,8 +112,5 @@ The demo scenario for the recon consists of five rules:
 
 The recon-demo is represents rule-based checking example.
 
-
-
-**work in progress**
 
 ## 4. Results analysis:
