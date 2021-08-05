@@ -115,4 +115,19 @@ The recon-demo is represents rule-based checking example.
 
 ## 4. Results analysis:
 
+**Report viewer UI:**
+
+All raw messages and test events are stored in the centralized data lake and then shown in a web-based GUI, which helps to manage and analyze test data. The GUI is divided into two parts: Events and Messages.
+
+On the Event tab you can see the tree of all executed test cases (act events, check1 events, check2-recon events, conn events). Events may contain different data: information about sending messages, incoming messages, comparison tables, where you can check that expected and actual results match or don’t match.
+
+The Message tab is the list of outcoming and incoming messages. It is linked with Events. When you choose an event with a message, this message is displayed on the list in the Message tab. Also you can navigate through the message list without reference to any event for extra analysis.
+
+Events and messages are stored in database without time limits, so you can return to your test scenarios anytime.
+
+**How it works:**
+
+When we request information in the rpt-data-viewer - the rpt-data-provider requests this information in the database. If this information contains messages, then they are sent to the appropriate codec for decoding. Based on the events and decoded messages, the hierarchy that we see is built in the viewer.
+
+<img src="https://github.com/th2-net/th2-documentation/blob/master/images/demo-ver154-main/report_flow.png" data-canonical-src="https://github.com/th2-net/th2-documentation/blob/master/images/demo-ver154-main/report_flow.png" width=700 height=413 />
 
