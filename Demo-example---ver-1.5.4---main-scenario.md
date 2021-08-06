@@ -1,4 +1,6 @@
 # INTRODUCTION
+This demo scenario demonstrates the basic functions of th2 and contains examples and principles of working with th2 components. This scenario includes examples of linear automation, reconciliation, test system emulation.
+
 # PREREQUISITES
 * [**th2-infra** ver-1.5.4](https://github.com/th2-net/th2-infra/tree/release-v1.5.4) is installed and configured.
 * JDK 11, Gradle, IntelliJ IDEA is recommended. (Details: [sim](https://github.com/th2-net/th2-sim-template/blob/demo-ver-1.5.4-local/build.gradle), [read-csv](https://github.com/th2-net/th2-read-csv/blob/demo-ver-1.5.4-local/build.gradle), [read-log](https://github.com/th2-net/th2-read-log/blob/demo-ver-1.5.4-local/build.gradle).)
