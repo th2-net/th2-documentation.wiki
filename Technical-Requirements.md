@@ -31,7 +31,7 @@ Please follow the guidlines below when choosing hardware for your th2 solution:
    
  | Apache Cassandra node | Memory (MB) | CPU (Сores) | Disk space (GB) |
  |-----|------|---------|-------------|
- | Cassandra node_n | 4000 MB | 2 | 15 GB for “/ “ mount<br/>200 GB for “/var“ mount |
+ | Cassandra node_n | 4000 MB | 2 | / 15 GB<br/>/var 200 GB |
 
 
 ***
@@ -43,40 +43,37 @@ Please follow the guidlines below when choosing hardware for your th2 solution:
 ### Use case #1. Single machine cluster for PoC or development
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
-| 6-8 CPU cores | 16 GB RAM | 300 GB |
+| 6-8 CPU cores | 16 GB RAM | /var 150 GB<br/>/opt 150 GB |
 
 ### Use case #2. Single machine cluster with moderate amount of workloads (less than 100 pods), without NFT testing
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
-| 8-12 CPU cores | 32 GB RAM | 80 GB |
-
-Additional disk space required:
-Loki log storage 150 GB
+| 8-12 CPU cores | 32 GB RAM | /var 80 GB<br/>/opt 150 GB (for logs and metrics)|
 
 Cassandra cluster, 3 nodes, each:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
-| 4 CPU cores | 6 GB RAM | 500 GB |
+| 4 CPU cores | 6 GB RAM |/var 500 GB |
 
 ### Use case #3. Cluster with significant amount of workloads (more than 100 pods) with NFT testing
 
 Kubernetes master node:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
-|2-4 CPU cores | 2-4 GB RAM |20 GB|
+|2-4 CPU cores | 2-4 GB RAM |/ 20 GB|
 
 Kubernetes 3 or more worker nodes, each:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
-| 8-12 cpu cores | 32 GB RAM | 80 GB |
+| 8-12 cpu cores | 32 GB RAM |/ 80 GB |
 
-Loki log storage:
+Logs and metrics storage:
 150 GB disk space
 
 Cassandra cluster, 3 nodes, each:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
-| 4 CPU cores | 6 GB RAM | 1 TB |
+| 4 CPU cores | 6 GB RAM |/ 1 TB |
 
 ***
 
