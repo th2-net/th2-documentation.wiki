@@ -9,7 +9,7 @@ This demo scenario demonstrates the basic functions of th2 and contains examples
 ## 1. Schema Installation:
 1. Create a new branch(name of this branch must comply [RFC 1123](https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#dns-label-names)) in your [th2 schema git repository](https://github.com/th2-net/th2-infra/tree/release-v1.5.4#access-for-infra-mgr-th2-schema-git-repository). 
 
-2. Transfer content of [1.5.3 schema example branch](https://github.com/th2-net/th2-infra-schema-demo/tree/ver-1.5.4-main_scenario) into your branch. 
+2. Transfer content of [1.5.4 schema example branch](https://github.com/th2-net/th2-infra-schema-demo/tree/ver-1.5.4-main_scenario) into your branch. 
 
 3. Set **k8s-propagation** in [infra-mgr-config.yml](https://github.com/th2-net/th2-infra-schema-demo/blob/ver-1.5.4-main_scenario/infra-mgr-config.yml) to **rule** or **sync**.
 
