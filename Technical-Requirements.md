@@ -73,7 +73,7 @@ Logs and metrics storage:
 Cassandra cluster, 3 nodes, each:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
-| 4 CPU cores | 6 GB RAM |/ 1 TB |
+| 4 CPU cores | 8 GB RAM |/ 1 TB |
 
 ***
 
