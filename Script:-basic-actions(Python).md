@@ -6,6 +6,7 @@ We should provide to CommonFactory path to following configurations:
  
 * **grpc.json** with information about host and ports of **act** and **check1** boxes.
 **Data source:** Kubernetes Dashboard → Services or `kubectl get services`
+
 **Example:**
 ```yaml
 {
@@ -42,6 +43,7 @@ We should provide to CommonFactory path to following configurations:
 
 * **mq.json** with information about routing-key from **script-entry-point** to **estore**.
 **Data source:** Kubernetes Dashboard → Config Maps → script-entry-point-app-config or RabbitMQ estore-pin queue.
+
 **Example:**
 ```yaml
 {
@@ -60,8 +62,9 @@ We should provide to CommonFactory path to following configurations:
 }
 ```
 
-* **rabbit.json** with RabbitMQ credentials.
+* **rabbitMQ.json** with RabbitMQ credentials.
 **Data source:** Kubernetes Dashboard → Config Maps → rabbit-mq-app-config and RabbitMQ credential configured in secrets(on step: https://github.com/th2-net/th2-infra#create-secret-with-th2-credentials).
+
 **Example:**
 ```yaml
 {
@@ -73,18 +76,17 @@ We should provide to CommonFactory path to following configurations:
   "exchangeName": "<queue exchange. demo_exchange by default>"
 }
 ```
+Or you can get these configs automatically using kubernetes API: https://github.com/th2-net/th2-documentation/wiki/Connecting-external-box-to-cluster-using-kubectl
 
 Then we should generate Stub objects for **act**, **check1** and **estore** from this CommonFactory.
-**Example:**
-```yaml
+
+**Python example:**
+```Python
 from th2_common.schema.factory.common_factory import CommonFactory
 from th2_grpc_act_template.act_template_service import ActService
 from th2_grpc_check1.check1_service import Check1Service
 
-factory = CommonFactory(
-    grpc_router_config_filepath="grpc.json", 
-    rabbit_mq_config_filepath="rabbit.json",
-    mq_router_config_filepath="mq.json")
+factory = CommonFactory(config_path="./configs")
 grpc_router = factory.grpc_router
 act = grpc_router.get_service(ActService)
 check = grpc_router.get_service(Check1Service)
@@ -100,7 +102,7 @@ In this part, we look at the creation of a message object for subsequent sending
 1. Create instance of class Message from **th2-grpc-common**
 2. Fill field **metadata** with instance of class **MessageMetadata** from **th2-grpc-common**. Be sure to fill in the field **message_type**, because a **connectivity** encode our message based on the dictionary and on **message_type**.
 3. Fill **fields** with a dictionary where the keys are **strings** with the name of the field, and the values are instances of class **Value**.
-```yaml
+```Python
 from th2_grpc_common.common_pb2 import Message, MessageMetadata, ConnectionID
 
 message = Message(
@@ -110,7 +112,7 @@ message = Message(
 ```
 
 Let’s take a closer look at the dictionary **message_fields**:
-```yaml
+```Python
 from th2_grpc_common.common_pb2 import Value
 
 {  'ClOrdID': Value(simple_value="NewOrder1"),
@@ -122,20 +124,29 @@ from th2_grpc_common.common_pb2 import Value
 
 The dictionary contains pairs, where the keys are strings with the name of the field, and the values are grpc objects named Value. In the example above, we see simple values without any repeating groups. Below, we can take a closer look at repeating groups in the grpc message:
 
-```yaml
+```Python
 from th2_grpc_common.common_pb2 import Value, ListValue, Message, MessageMetadata
 
 {'TradingParty': Value(
   message_value=Message(
     fields={'NoPartyIDs': Value(
       list_value=ListValue(
-        values=[Value(message_value=Message(
+        values=[
+Value(message_value=Message(
           metadata=MessageMetadata(messageType='TradingParty_NoPartyIDs'), 
           fields={
             'PartyID': Value(simple_value='Trader1'),
             'PartyIDSource': Value(simple_value="D"),
             'PartyRole': Value(simple_value="76")
-            })),  # and other repeating groups 
+            })), 
+Value(message_value=Message(
+          metadata=MessageMetadata(messageType='TradingParty_NoPartyIDs'), 
+          fields={
+            'PartyID': Value(simple_value='0'),
+            'PartyIDSource': Value(simple_value="P"),
+            'PartyRole': Value(simple_value="3")
+            })),   
+# and other repeating groups 
         ]))}))}
 ```
 
@@ -153,7 +164,7 @@ To send messages in the system, we should send a grpc request to the **act** com
 
 Let's look closer at these steps on the example:
 
-```yaml
+```Python
 from th2_grpc_act_template.act_template_pb2 import PlaceMessageRequest
 
 request_to_act = PlaceMessageRequest(
@@ -174,7 +185,9 @@ EventID is an important part of report creation, and we should use the same Even
 
 Then we should call a method that corresponds to the **act** rule. In the example above, we call the **placeOrderFIX** rule that should wait for the ExecutionReport message and return it to us.
 
-`act_response = act.placeOrderFIX(request_to_act)`
+```Python
+act_response = act.placeOrderFIX(request_to_act)
+```
 
 As a result of placeOrderFIX, we get a response from **act**. This response can contain a message from the system that matched the rule used. If we used the sendMessage rule, then the response will contain the information on the message we sent being added to the queue.
 
@@ -182,30 +195,34 @@ As a result of placeOrderFIX, we get a response from **act**. This response can 
 
 In this part, we will review message filters. Filter creation for the **check1** and message creation for **act** are similar. But with filters, we should use other objects. 
 
-Follow these steps to create a MessageFilter:
+Follow these steps to create a RootMessageFilter:
 
-1. Create an instance of class **MessageFilter**.
+1. Create an instance of class **RootMessageFilter**.
 1. Fill field **messageType** with string value of expected **message type**.
-1. Fill **fields** with a dictionary where the keys are **strings** with the name of the expected field, and the values are instances of class **ValueFilter**.
+1. Fill field **message_filter** with instance of class **MessageFilter**
+1. Fill fields **fields** in the instance of class **MessageFilter** with a dictionary where the keys are **strings** with the name of the expected field, and the values are instances of class **ValueFilter**.
 
-```yaml
+```Python
+from th2_grpc_common.common_pb2 import RootMessageFilter
 from th2_grpc_common.common_pb2 import MessageFilter
 
-message_filter = MessageFilter(
-  messageType='ExecutionReport', 
-  fields=filter_fields)
+filter = RootMessageFilter(
+  messageType='ExecutionReport',
+  message_filter=MessageFilter(
+    fields=filter_fields)
 ```
 
 This part is similar and filter_fields is a dictionary, but now we should use the ValueFilter component instead of Value. Let's move on to the dictionary.
 
-```yaml
+```Python
 from th2_grpc_common.common_pb2 import ValueFilter, FilterOperation
 
 {'ClOrdID': ValueFilter(simple_filter='clordid', key=True),
 'Side': ValueFilter(simple_filter='1'),
 'Price': ValueFilter(operation=FilterOperation.NOT_EMPTY),
 'LeavesQty': ValueFilter(simple_filter='0', operation=FilterOperation.NOT_EQUAL),
-'OrderID': ValueFilter(simple_filter=act_response.response_message.fields['OrderID'].simple_value)}
+'OrderID': ValueFilter(simple_filter=act_response.response_message.fields['OrderID'].simple_value),
+'AbstractEmptyList': ValueFilter(list_filter=ListValueFilter(values=[ValueFilter(operation=FilterOperation.EMPTY)]))}
 ```
 
 In the example above we can see some variation of the field checks.
@@ -215,23 +232,33 @@ In the example above we can see some variation of the field checks.
 3. We expect non-empty value in the Price field. (similar with Sailfish *)
 4. We expect that the LeavesQty field is not '0'.
 5. We expect that the OrderID field is equal to the OrderID field in the message that comes as a response from **act**. Please note that using this method for same message verification (if the message from **act** response is the same message that we need to verify) is unacceptable.
+6. We expect that the AbstractEmptyList is a empty list.
 
 Let’s look at the repeating group description in the filter.
 
-```yaml
+```Python
 from th2_grpc_common.common_pb2 import ValueFilter, MessageFilter, ListValueFilter, FilterOperation
 
 {'TradingParty': ValueFilter(
   message_filter=MessageFilter(
     fields={'NoPartyIDs': ValueFilter(
       list_filter=ListValueFilter(
-        values=[ValueFilter(
+        values=[
+ValueFilter(
           message_filter=MessageFilter(
             fields={
               'PartyID': ValueFilter(simple_filter='Trader1'),
               'PartyIDSource': ValueFilter(simple_filter="D"),
               'PartyRole': ValueFilter(simple_filter="76")
-              })),  # and other repeating groups 
+              })), 
+ValueFilter(
+          message_filter=MessageFilter(
+            fields={
+              'PartyID': ValueFilter(simple_filter='0'),
+              'PartyIDSource': ValueFilter(simple_filter="P"),
+              'PartyRole': ValueFilter(simple_filter="3")
+              })),
+ # and other repeating groups 
         ]))}))}
 ```
 
@@ -247,12 +274,12 @@ It looks similar to a message object, but we don't need to set a message type fo
 
 **submitCheckRule** is a simple message verification method of **VerifierStub**. We should create **CheckRuleRequest** for this method.
 
-```yaml
+```Python
 from th2_grpc_check1.check1_pb2 import CheckRuleRequest
 
 check_request = CheckRuleRequest(
   connectivity_id=connectivity,
-  filter=filterMessage,
+  root_filter=filter,
   checkpoint=act_response.checkpoint_id,
   timeout=3000, 
   parent_event_id=event_id,
@@ -261,7 +288,7 @@ check_request = CheckRuleRequest(
 
 Let’s look closer at the parameters from the example above.
 
-1. **filter** - in this parameter, we should pass our filter created in section 4.
+1. **root_filter** - in this parameter, we should pass our filter created in section 4.
 1. **connectivity_id** - we should pass ConnectionID object:
 `ConnectionID(session_alias=connectivity)`
 where connectivity is a string with the name of the connectivity component that we want to use.
@@ -273,12 +300,12 @@ EventID is an important part of report creation, and we should use the same Even
 
 **submitCheckSequenceRule** is a method that combines simple message verification and verification of the message order with the ability to check for extra messages. Please note that _submitCheckSequenceRule_ already performs the functions of _submitCheckRule_, so using both functions at once is not needed. We should create **CheckSequenceRuleRequest** for this method.
 
-```yaml
+```Python
 from th2_grpc_check1.check1_pb2 import CheckSequenceRuleRequest
 
 check_sequence_request = CheckSequenceRuleRequest(
   pre_filter=preFilter,
-  message_filters=messageFilters,
+  root_message_filters=messageFilters,
   checkpoint=act_response.checkpoint_id,
   timeout=timeout,
   connectivity_id=connectivity,
@@ -291,7 +318,7 @@ Some parameters have already been mentioned previously.
 
 1. **pre_filter** - in this parameter, we should pass the PreFilter object with a dictionary of fields and expected values.
 
-```yaml
+```Python
 from th2_grpc_check1.check1_pb2 import PreFilter
 from th2_grpc_common.common_pb2 import ValueFilter, MessageFilter, FilterOperation
 
@@ -304,14 +331,14 @@ PreFilter(
 #In the example above, we pass the condition, under which we expect that message type is not Heartbeat.
 ```        
 
-1. **message_filters** - in this parameter, we should pass a list of filters that we examined in section 4. If we use ordering, then the message filters in this list should be in the same order as the one in which we expect the messages from the system. Any message that passes PreFilter and is not described in this list will fail the verification.
+1. **root_message_filters** - in this parameter, we should pass a list of filters that we examined in section 4. If we use ordering, then the message filters in this list should be in the same order as the one in which we expect the messages from the system. Any message that passes PreFilter and is not described in this list will fail the verification.
 1. **check_order** - in this parameter, we should pass the boolean expression True, if we want to check the message order, or False if not.
 
 After we examined the components of the CheckSequenceRule request, let's take a look at the logic of this rule. CheckSequenceRule looks at the queue that we indicated in the **connectivity_id**, from the **checkpoint** to the end of the **timeout**. All messages in this interval are filtered through the **pre_filter** and then the filtered message selection is compared with messages in **message_filters**. If **check_order** is True, then the order of messages in the selection (the order in which they came from the system) must match the order of filters in **message_filters**.
 
 Then we should call a method from Check1Stub that corresponds to the **check1** rule. **submitCheckRule** for **CheckRuleRequest** and **submitCheckSequenceRule** for **CheckSequenceRuleRequest**.
 
-```yaml
+```Python
 check1_response = check.submitCheckRule(check_request)
 #or
 check1_response = check.submitCheckSequenceRule (check_sequence_request)
@@ -328,7 +355,7 @@ We can find in the response the status of the request (not the verification stat
 1. Create instance of class **EventBatchRouter** using **CommonFactory**.
 1. Call a **send** method from **EventBatchRouter** and pass **EventBatch** to it.
 
-```yaml
+```Python
 from th2_grpc_common.common_pb2 import Event, EventBatch
 
 event = Event(
@@ -363,7 +390,7 @@ When creating an **EventBatch**, remember that it must match one of the next for
 * The **EventBatch** has a **parent_event_id** and one or several events. These events will be stored as a batch event. **EventBatch** refs to outside event_id via **parent_event_id** value. Every **Event** in that batch must have a **parent_id** which must ref to an Event in this batch or a **parent_event_id** in the **EventBatch** . At least one event in the batch must refer to the **parent_event_id** of the **EventBatch**.
 
 We should pass a **EventBatch** object with the **Event** objects with parameters to a **send** method. 
-```yaml
+```Python
 estore.send(event_batch)
 ```
 
