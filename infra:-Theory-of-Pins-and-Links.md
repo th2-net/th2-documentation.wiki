@@ -56,7 +56,7 @@ Attributes:
 | send | Special attribute for conn pin to receive data from act or other components | conn |
 
 ### Links.
-After all the pins are defined and configured, you should also specify the links between them. It can be done by uploading a special CR called Th2Link. Based on the components that the links are connecting, they can be separated in several files(e.g. from-codec-links.yml, from-act-alinks.yml, dictionary-links.yml.) Also all links can be described in one file, but links for dictionary should be in `dictionaries-relation section`, and all other links in `boxes-relation` section.<br></br>
+After all the pins are defined and configured, you should also specify the links between them. It can be done by uploading a special CR called Th2Link. Based on the components that the links are connecting, they can be separated in several files(e.g. from-codec-links.yml, from-act-links.yml, dictionary-links.yml.) Also all links can be described in one file, but links for dictionary should be in `dictionaries-relation section`, and all other links in `boxes-relation` section.<br></br>
 dictionary-links example: ([full](https://github.com/th2-net/th2-infra-schema-demo/blob/master/links/dictionary-links.yml))
 ```yaml
 apiVersion: th2.exactpro.com/v1
@@ -102,13 +102,9 @@ spec:
     router-grpc:
       - name: act-to-check1
         from:
-          service-class: com.exactpro.th2.check1.Check1Handler
-          strategy: filter
           box: act-fix
           pin: to_check1
         to:
-          service-class: com.exactpro.th2.check1.grpc.Check1Service
-          strategy: robin
           box: check1
           pin: server
 ```
