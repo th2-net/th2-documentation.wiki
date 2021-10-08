@@ -40,15 +40,12 @@ Attributes:
 | --- | --- | --- |
 | first | Base attribute marks pin for transfer messages which are sent from a server to a client. | conn component to retransmit dialog between conn and remote system into th2.|
 | second | Base attribute marks pin for transfer messages which are sent from a client to a server. | conn component to retransmit dialog between conn and remote system into th2. |
-| oe | Special attribute to mark “Order entry“ data stream | act|
 | publish | Base attribute that marks the pin which publish "messages" via MQ | Any components which publish "message" via MQ, for example:<ul><li>conn to codec</li><li>codec to act / check / …</li><li>act to conn</li><li>conn to estore</li><li>etc.</li></ul> |
 | subscribe | Base attribute that marks the pin which subscribe to "messages" via MQ | Any components which publish "message" via MQ, for example:<ul><li>conn to codec</li><li>codec to act / check / …</li><li>act to conn</li><li>conn to estore</li><li>etc.</li></ul> |
 | parsed | Base attribute that marks the pin which transfer message batches | Codec is published after decode and consume for encode it. act, check, script work with this type of “messages” |
 | raw | Base attribute that marks the pin which transfer raw message batches | Codec is published after encode and consume for decode it. | Conn and read produce this type of “messages” |
 | event | Base attribute that marks the pin which transfer event batches | Any box publishes events. Estore consume this type of “messages” |
 | store | Base attribute indicates that the messages that comes in this pin will be stored in cradle. | Pins which produce data to th2, for example conn, read, this attribute should be marked. |
-| grpc_to_verifier | fake | act |
-| grpc_to_act | fake | verifier |
 | decoder_in | Describes input pin for codec decoder(transform protocol message to human-readable). | codec |
 | decoder_out | Describes output pin for codec decoder(transform protocol message to human-readable). | codec |
 | encoder_in | Describes input pin for codec encoder(transform human-readable message to protocol message). |codec |
