@@ -54,7 +54,7 @@ Attributes:
 
 ### Links.
 After all the pins are defined and configured, you should also specify the links between them. It can be done by uploading a special CR called Th2Link. Based on the components that the links are connecting, they can be separated in several files(e.g. from-codec-links.yml, from-act-links.yml, dictionary-links.yml.) Also all links can be described in one file, but links for dictionary should be in `dictionaries-relation section`, and all other links in `boxes-relation` section.<br></br>
-dictionary-links example: ([full](https://github.com/th2-net/th2-infra-schema-demo/blob/master/links/dictionary-links.yml))
+dictionary-links example: ([full](https://github.com/th2-net/th2-infra-schema-demo/blob/ver-1.3.0/links/dictionary-links.yml))
 ```yaml
 apiVersion: th2.exactpro.com/v1
 kind: Th2Link
@@ -68,7 +68,7 @@ spec:
         name: fix50-generic
         type: MAIN
 ```
-boxes-links example: ([full](https://github.com/th2-net/th2-infra-schema-demo/blob/master/links/from-conn-links.yml))
+boxes-links example: ([full](https://github.com/th2-net/th2-infra-schema-demo/blob/ver-1.3.0/links/from-conn-links.yml))
 ```yaml
 apiVersion: th2.exactpro.com/v1
 kind: Th2Link
@@ -88,7 +88,7 @@ spec:
 MQ links are described in the “router-mq” section. When connecting MQ links, you should keep in mind that the pins that are marked with the "publish" attribute must be specified in the "from" section, and those marked with "subscribe" (or not marked with either) must be specified in the "to" section.
 Each link has the name and the pin of the box from which this link goes, and the name and the pin of the box to which it leads.
 gRPC links are described in the section “router-grpc”. <br></br>
-grpc-link example: ([full](https://github.com/th2-net/th2-infra-schema-demo/blob/master/links/from-act-links.yml))
+grpc-link example: ([full](https://github.com/th2-net/th2-infra-schema-demo/blob/ver-1.3.0/links/from-script-links.yml))
 ```yaml
 apiVersion: th2.exactpro.com/v1
 kind: Th2Link
@@ -99,9 +99,13 @@ spec:
     router-grpc:
       - name: act-to-check1
         from:
+          service-class: com.exactpro.th2.check1.Check1Handler
+          strategy: filter
           box: act-fix
           pin: to_check1
         to:
+          service-class: com.exactpro.th2.check1.grpc.Check1Service
+          strategy: robin
           box: check1
           pin: server
 ```
