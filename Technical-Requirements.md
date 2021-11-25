@@ -31,7 +31,7 @@ Please follow the guidlines below when choosing hardware for your th2 solution:
    
  | Apache Cassandra node | Memory (MB) | CPU (Сores) | Disk space (GB) |
  |-----|------|---------|-------------|
- | Cassandra node_n | 4000 MB | 2 | / 15 GB<br/>/var 200 GB |
+ | Cassandra node_n | 8000 MB | 4 | / 15 GB<br/>/var 200 GB |
 
 
 ***
