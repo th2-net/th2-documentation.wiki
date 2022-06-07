@@ -95,7 +95,7 @@ installed with the following parameters in /etc/docker/daemon.json
 }
 ```
 * [__Overlay2 storage driver prerequisites__](https://docs.docker.com/storage/storagedriver/overlayfs-driver/#prerequisites)
-* __Kubernetes__ (version 1.19.x or 1.20.x latest patch version)
+* __Kubernetes__ (version 1.19.x-1.21.x latest patch version)
   Kubernetes cluster installed (single master node as development mode, master and 2+ workers as production mode) with the [flannel CNI plugin](https://coreos.com/flannel/docs/latest/kubernetes.html#the-flannel-cni-plugin) . [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
     
   Flannel CNI installation:
