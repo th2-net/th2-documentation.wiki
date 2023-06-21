@@ -41,7 +41,7 @@ Please follow the guidlines below when choosing hardware for your th2 solution:
 **Note:** You may want to mount /var filesystem to disk partition or LVM of required size during node creation. This approach is very convenient because considerable amount of disk space which demanded by Cassandra, docker or other container runtime is allocated inside /var filesystem by default.
 
 <details>
-<summary> ###Use case #1. Single machine cluster for PoC or development </summary>
+<summary> Use case #1. Single machine cluster for PoC or development </summary>
 
 Kubernetes node:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
@@ -50,7 +50,7 @@ Kubernetes node:
 </details>
 
 <details>
-<summary>**Use case #2. Single machine cluster with moderate amount of workloads (less than 100 pods), without NFT testing**</summary>
+<summary>Use case #2. Single machine cluster with moderate amount of workloads (less than 100 pods), without NFT testing</summary>
 
 Kubernetes cluster resources
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
@@ -64,7 +64,7 @@ Cassandra cluster, 3 nodes, each:
 </details>
 
 <details>
-<summary>**Use case #3. Cluster with significant amount of workloads (more than 100 pods) with NFT testing**</summary>
+<summary>Use case #3. Cluster with significant amount of workloads (more than 100 pods) with NFT testing</summary>
 
 Kubernetes master node:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
@@ -85,24 +85,14 @@ Cassandra cluster, 3 nodes, each:
 | 4 CPU cores | 8 GB RAM |/ 1 TB |
 </details>
 
+***
 ## Software requirements:
 ### th2 node
 [Kubernetes - before you begin](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/#before-you-begin)
 
-* Container runtime __Docker CE__  (version 19+ or 20+)
-installed with the following parameters in /etc/docker/daemon.json
-```
-{
-  "exec-opts": ["native.cgroupdriver=systemd"],
-  "log-driver": "json-file",
-  "log-opts": {
-    "max-size": "100m" 
-  },
-  "storage-driver": "overlay2"
-}
-```
+* Container runtime [ContainerD](https://containerd.io/) - recommended. _NOTE: possible runtime engines_ [Kubernetes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
 * [__Overlay2 storage driver prerequisites__](https://docs.docker.com/storage/storagedriver/overlayfs-driver/#prerequisites)
-* __Kubernetes__ (version 1.19.x-1.21.x latest patch version)
+* __Kubernetes__ version depends on th2-infra [table of compatibility](https://github.com/th2-net/th2-documentation/wiki/Software-compatibility-matrix).
   Kubernetes cluster installed (single master node as development mode, master and 2+ workers as production mode) with the [flannel CNI plugin](https://coreos.com/flannel/docs/latest/kubernetes.html#the-flannel-cni-plugin) . [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
     
   Flannel CNI installation:
