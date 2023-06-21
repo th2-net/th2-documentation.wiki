@@ -42,13 +42,14 @@ Please follow the guidlines below when choosing hardware for your th2 solution:
 
 <details>
 <summary>Use case #1. Single machine cluster for PoC or development</summary>
+
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
 | 6-8 CPU cores | 16-32 GB RAM | /var 150 GB<br/>/opt 150 GB |
 </details>
 
 <details>
-<summary>Use case #2. Single machine cluster with moderate amount of workloads (less than 100 pods), without NFT testing</summary>
+###<summary>Use case #2. Single machine cluster with moderate amount of workloads (less than 100 pods), without NFT testing</summary>
 
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
@@ -81,7 +82,6 @@ Cassandra cluster, 3 nodes, each:
 |-|-|-|
 | 4 CPU cores | 8 GB RAM |/ 1 TB |
 </details>
-***
 
 ## Software requirements:
 ### th2 node
