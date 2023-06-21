@@ -41,7 +41,7 @@ Please follow the guidlines below when choosing hardware for your th2 solution:
 **Note:** You may want to mount /var filesystem to disk partition or LVM of required size during node creation. This approach is very convenient because considerable amount of disk space which demanded by Cassandra, docker or other container runtime is allocated inside /var filesystem by default.
 
 <details>
-<summary>**Use case #1. Single machine cluster for PoC or development**</summary>
+<summary> ###Use case #1. Single machine cluster for PoC or development </summary>
 
 Kubernetes node:
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
@@ -52,6 +52,7 @@ Kubernetes node:
 <details>
 <summary>**Use case #2. Single machine cluster with moderate amount of workloads (less than 100 pods), without NFT testing**</summary>
 
+Kubernetes cluster resources
 | CPU (Сores) | Memory(MB) | Disk space (GB) |
 |-|-|-|
 | 8-12 CPU cores | 32 GB RAM | /var 80 GB<br/>/opt 150 GB (for logs and metrics)|
