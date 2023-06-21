@@ -22,7 +22,7 @@
 
 
 ## [Ingress-nginx](https://github.com/kubernetes/ingress-nginx#supported-versions-table)
-| th2 infra release|Kubernetes 1.20|Kubernetes 1.21| Kubernetes 1.22|Kubernetes 1.23|Kubernetes 1.24|Kubernetes 1.25|Kubernetes 1.26|
+| Ingress-NGINX|Kubernetes 1.20|Kubernetes 1.21| Kubernetes 1.22|Kubernetes 1.23|Kubernetes 1.24|Kubernetes 1.25|Kubernetes 1.26|
 |------------------|:---------------:|:----------:|:--------------:|:---------------:|:-------------:|:-------:|:-------------:|
 | **v1.3.1**       |          ✓      |      ✓     |          ✓     |          ✓      |          ✓    |     -   |         -    |
 | **v1.4.0**       |          -      |   -        |          ✓     |          ✓      |          ✓    |     ✓   |         ✓    |
