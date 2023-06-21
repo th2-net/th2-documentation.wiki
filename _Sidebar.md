@@ -2,6 +2,7 @@
 - [Getting Started](https://github.com/th2-net/th2-documentation/wiki/Getting-Started)
 - [Demo Example](https://github.com/th2-net/th2-documentation/wiki/Demo-Example)
 - [Technical Requirements](https://github.com/th2-net/th2-documentation/wiki/Technical-Requirements)
+- [Software compatibility matrix](https://github.com/th2-net/th2-documentation/wiki/Software-compatibility-matrix)
 ---
 - Architecture
   - [th2 Map](https://github.com/th2-net/th2-documentation/wiki/th2-Map)
