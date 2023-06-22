@@ -1,3 +1,7 @@
+_NOTE: here is the example how to prepare Kubernetes cluster based on Docker runtime. If you would like to use **ContainerD(recomended)** please refer to [RHEL 7 kubernetes and cassandra installation guide (ContainerD runtime)]()_
+
+***
+
 ## Kubernetes installation
 * `yum-utils` must be installed
 
