@@ -115,14 +115,14 @@ At every node of your cluster you must install:
 10. To take effect immediately run
     
     ```
-    sysctl --system && echo 1 > /proc/sys/net/ipv4/ip_forward
+    sudo sysctl --system && echo 1 > /proc/sys/net/ipv4/ip_forward
     ```
 
 11. Containerd settings
 
     ```
-    containerd config default > /etc/containerd/config.tomlsystemctl
-    start containerd
+    sudo containerd config default > /etc/containerd/config.toml
+    sudo systemctl start containerd
     ```
 ***
 ### **_Reminder: all steps above(1-11) must be performed at every node that you would like to use in your Kubernetes cluster_**
@@ -135,6 +135,35 @@ At every node of your cluster you must install:
     kubeadm init --pod-network-cidr=10.244.0.0/16
     ```
 
+13. Enable auto-completion and kubectl for user
 
+    ```
+    mkdir -p $HOME/.kube && cp -i /etc/kubernetes/admin.conf $HOME/.kube/config && chown $(id -u):$(id -g) $HOME/.kube/config && \
+    printf "source <(kubectl completion bash)\nsource <(kubeadm completion bash)" >> ~/.bashrc && . .bashrc
+    ```
 
+14. [Flannel](https://github.com/flannel-io/flannel) installation  
+    NOTE: also you can use Calico, Cilium, Contiv-VPP, Kube-router, Weave Net
 
+    ```
+    kubectl apply -f https://raw.githubusercontent.com/flannel-io/flannel/master/Documentation/kube-flannel.yml
+    ```
+
+15. Check system pods
+
+    ```
+    $ kubectl get pods --namespace=kube-system
+    NAME                                       READY   STATUS    RESTARTS   AGE
+    coredns-74ff55c5b-txmpm                    1/1     Running   0          6m58s
+    coredns-74ff55c5b-zl89t                    1/1     Running   0          6m58s
+    etcd-th2-kuber-test04                      1/1     Running   0          7m8s
+    kube-apiserver-th2-kuber-test04            1/1     Running   0          7m8s
+    kube-controller-manager-th2-kuber-test04   1/1     Running   0          7m8s
+    kube-flannel-ds-cxzq7                      1/1     Running   8          117s
+    kube-proxy-9szhv                           1/1     Running   0          6m58s
+    kube-scheduler-th2-kuber-test04            1/1     Running   0          7m8s
+    ```
+
+***
+
+16. Join nodes
