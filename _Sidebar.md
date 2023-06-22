@@ -14,5 +14,5 @@
   - [infra: Theory of Pins and Links](https://github.com/th2-net/th2-documentation/wiki/infra:-Theory-of-Pins-and-Links)
 ---
 - FAQ
-  - [Centos 7 kubernetes and cassandra installation](https://github.com/th2-net/th2-documentation/wiki/Centos-7-kubernetes-and-cassandra-installation-guide)
+  - [Centos 7 kubernetes and cassandra installation](https://github.com/th2-net/th2-documentation/wiki/Centos-7-kubernetes-and-cassandra-installation-guide-(Docker-engine-runtime))
   
