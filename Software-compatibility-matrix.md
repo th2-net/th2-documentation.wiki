@@ -1,4 +1,4 @@
-# Software compatibility matrix
+  Legend: 
 - `✓` Fully supported.
 - `-` Not supported.
 
