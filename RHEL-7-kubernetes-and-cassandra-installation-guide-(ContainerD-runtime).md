@@ -1,5 +1,5 @@
 # Kubernetes installation  
-At every node of your cluster you must install:
+At every node of your cluster you have to install:
 * containerd.io
 * kubelet
 * kubectl
