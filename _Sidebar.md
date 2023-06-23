@@ -15,4 +15,4 @@
 ---
 - FAQ
   - [Centos 7 kubernetes and cassandra installation](https://github.com/th2-net/th2-documentation/wiki/Centos-7-kubernetes-and-cassandra-installation-guide-(Docker-engine-runtime))
-  
+  - [RHEL 7 kubernetes and cassandra installation](https://github.com/th2-net/th2-documentation/wiki/RHEL-7-kubernetes-and-cassandra-installation-guide-(ContainerD-runtime))
