@@ -166,4 +166,31 @@ At every node of your cluster you must install:
 
 ***
 
-16. Join nodes
+16. Join nodes  
+    At step 12 (init cluster) you got the command to join your nodes to the cluster
+    ```
+    kubeadm join 192.168.0.10:6443 \
+      --token 7adyph.18ud1qnkrz2wwwfg \
+      --discovery-token-ca-cert-hash sha256:f938f0dbbb3353d9ffeebc2631412182cc2234e8c3d34f0b395623d9bd29fd78
+    ```
+    <details>
+    <summary>In case you lost the token and hash</summary>
+
+    * Generate a new token actual 1 hour
+        ```
+        kubeadm token create --description "Demo token" --ttl 1h
+        ```
+    * Then get a hash of certificate
+        ```
+        openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | openssl dgst -sha256 -hex | sed 's/^.* //'
+        ```
+
+    </details>  
+
+    Check your nodes after
+    ```
+    $ kubectl get nodes
+    NAME              STATUS                        ROLES           AGE    VERSION
+    kube00            Ready                         master          109m   v1.21.13
+    kube01            Ready                         <none>          53s    v1.21.13
+    ```
