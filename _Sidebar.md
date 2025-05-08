@@ -6,6 +6,7 @@
 ---
 - Architecture
   - [th2 Map](https://github.com/th2-net/th2-documentation/wiki/th2-Map)
+  - [Book & Page](https://github.com/th2-net/th2-documentation/wiki/Book-And-Page)
 ---
 - Tutorials
   - [script: basic actions](https://github.com/th2-net/th2-documentation/wiki/Script:-basic-actions)
